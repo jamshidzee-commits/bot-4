@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests
+      - run: pip install requests cryptography
       - name: Bot ishlayapti (55 daqiqa)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -44,12 +44,23 @@ jobs:
               sleep $((i*3))
             done
           }
-          end=$((SECONDS + 55*60))
-          while [ $SECONDS -lt $end ]; do
-            python scripts/bot.py || echo "bot xato"
+          end=$((SECONDS + 3300))
+          h=$(sha1sum bot.py | cut -d' ' -f1)
+          RUN_SECONDS=$((end - SECONDS)) python bot.py &
+          pid=$!
+          while kill -0 $pid 2>/dev/null; do
+            sleep 60
             save || echo "save xato"
-            sleep 20
+            nh=$(sha1sum bot.py | cut -d' ' -f1)
+            if [ "$nh" != "$h" ] && [ $((end - SECONDS)) -gt 120 ]; then
+              echo "bot.py yangilandi — qayta ishga tushirish"
+              kill $pid 2>/dev/null; wait $pid 2>/dev/null
+              h=$nh
+              RUN_SECONDS=$((end - SECONDS)) python bot.py &
+              pid=$!
+            fi
           done
+          save || true
       - name: Keyingi ishga tushirish
         if: always()
         env:
