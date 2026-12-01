@@ -91,7 +91,7 @@ def kb_for(step, admin=False):
 
 
 def ask(uid, step):
-    note = ASK[step] + ("\n\n<i>Admin: boshqa odam nomidan — raqamni qo'lda yozing (xohlasangiz oxirida @username ham)</i>" if step == "phone" and str(uid) == ADMIN else "")
+    note = ASK[step] + ("\n\n<i>Admin: boshqa odam nomidan — raqamni qo'lda yozing</i>" if step == "phone" and str(uid) == ADMIN else "")
     api("sendMessage", chat_id=uid, text=note, parse_mode="HTML", reply_markup=kb_for(step))
 
 
@@ -104,8 +104,6 @@ def build_caption(ad, phone):
         lines.append(f"📞 Telefon: <b>{e(phone)}</b>")
     if ad.get("username"):
         lines.append(f"👤 Telegram: @{e(ad['username'])}")
-    elif ad.get("tg_phone"):
-        lines.append(f'👤 Telegram: <a href="https://t.me/+{re.sub(chr(92)+"D", "", ad["tg_phone"])}">{e(ad["tg_phone"])}</a>')
     elif ad.get("uid") and ad.get("name"):
         lines.append(f'👤 Telegram: <a href="tg://user?id={ad["uid"]}">{e(ad["name"])}</a>')
     lines += ["", f'<a href="{e(LINK)}">{FOOTER}</a>' if LINK else FOOTER]
@@ -132,8 +130,7 @@ def finish(uid, frm, phone, tg_user=None):
     d = S["drafts"].pop(str(uid))
     aid = str(S["next_id"]); S["next_id"] += 1
     if str(uid) == ADMIN:  # admin boshqa odam nomidan beryapti: admin akkaunti emas, raqam egasining Telegrami
-        ad = {"data": d["data"], "uid": uid, "username": tg_user, "name": None, "tg_phone": phone if not tg_user else None,
-              "phone": enc(phone), "status": "pending"}
+        ad = {"data": d["data"], "uid": uid, "username": tg_user, "name": None, "phone": enc(phone), "status": "pending"}
     else:
         ad = {"data": d["data"], "uid": uid, "username": frm.get("username"), "name": " ".join(x for x in (frm.get("first_name"), frm.get("last_name")) if x) or "Foydalanuvchi",
               "phone": enc(phone), "status": "pending"}
