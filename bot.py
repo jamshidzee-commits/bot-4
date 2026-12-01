@@ -38,7 +38,7 @@ def load():
         s = json.load(open(STATE, encoding="utf-8"))
     except Exception:
         s = {}
-    base = {"offset": 0, "next_id": 1, "drafts": {}, "ads": {}, "tpl": {}, "phone_wait": None}
+    base = {"offset": 0, "next_id": 1, "drafts": {}, "ads": {}, "tpl": {}}
     base.update(s)
     return base
 
@@ -91,7 +91,7 @@ def kb_for(step, admin=False):
 
 
 def ask(uid, step):
-    note = ASK[step] + ("\n\n<i>Admin: raqamni qo'lda ham yozishingiz mumkin</i>" if step == "phone" and str(uid) == ADMIN else "")
+    note = ASK[step] + ("\n\n<i>Admin: boshqa odam nomidan — raqamni qo'lda yozing (xohlasangiz oxirida @username ham)</i>" if step == "phone" and str(uid) == ADMIN else "")
     api("sendMessage", chat_id=uid, text=note, parse_mode="HTML", reply_markup=kb_for(step))
 
 
@@ -104,6 +104,8 @@ def build_caption(ad, phone):
         lines.append(f"📞 Telefon: <b>{e(phone)}</b>")
     if ad.get("username"):
         lines.append(f"👤 Telegram: @{e(ad['username'])}")
+    elif ad.get("tg_phone"):
+        lines.append(f'👤 Telegram: <a href="https://t.me/+{re.sub(chr(92)+"D", "", ad["tg_phone"])}">{e(ad["tg_phone"])}</a>')
     elif ad.get("uid") and ad.get("name"):
         lines.append(f'👤 Telegram: <a href="tg://user?id={ad["uid"]}">{e(ad["name"])}</a>')
     lines += ["", f'<a href="{e(LINK)}">{FOOTER}</a>' if LINK else FOOTER]
@@ -126,16 +128,18 @@ def send_ad(chat, ad, phone, markup):
     return api("sendMessage", chat_id=chat, text=cap, parse_mode="HTML", disable_web_page_preview=True, reply_markup=markup)
 
 
-def finish(uid, frm, phone):
+def finish(uid, frm, phone, tg_user=None):
     d = S["drafts"].pop(str(uid))
     aid = str(S["next_id"]); S["next_id"] += 1
-    ad = {"data": d["data"], "uid": uid, "username": frm.get("username"), "name": " ".join(x for x in (frm.get("first_name"), frm.get("last_name")) if x) or "Foydalanuvchi",
-          "phone": enc(phone), "status": "pending"}
+    if str(uid) == ADMIN:  # admin boshqa odam nomidan beryapti: admin akkaunti emas, raqam egasining Telegrami
+        ad = {"data": d["data"], "uid": uid, "username": tg_user, "name": None, "tg_phone": phone if not tg_user else None,
+              "phone": enc(phone), "status": "pending"}
+    else:
+        ad = {"data": d["data"], "uid": uid, "username": frm.get("username"), "name": " ".join(x for x in (frm.get("first_name"), frm.get("last_name")) if x) or "Foydalanuvchi",
+              "phone": enc(phone), "status": "pending"}
     S["ads"][aid] = ad
-    if str(uid) == ADMIN:  # admin o'z e'loni: tasdiqlashsiz ham bo'ladi, lekin ko'rib chiqish beramiz
-        pass
     kb = {"inline_keyboard": [[{"text": "✅ Kanalga", "callback_data": f"ok:{aid}"}, {"text": "❌ Rad etish", "callback_data": f"no:{aid}"}],
-                               [{"text": "📞 Raqamni o'zgartirish", "callback_data": f"ph:{aid}"}]]}
+                               ]}
     send_ad(ADMIN, ad, phone, kb)
     api("sendMessage", chat_id=uid, text="✅ E'lon adminga yuborildi, tasdiqlangach kanalga chiqadi.\nОбъявление отправлено админу, после проверки появится в канале.", reply_markup=MENU)
 
@@ -202,17 +206,6 @@ def on_message(m):
         ask(uid, "title")
         return
 
-    # admin: ad raqamini qo'lda kiritish
-    if is_admin and S.get("phone_wait") and text and not text.startswith("/"):
-        aid = S["phone_wait"]; S["phone_wait"] = None
-        ph = norm_phone(text) or text
-        if aid in S["ads"] and S["ads"][aid]["status"] == "pending":
-            S["ads"][aid]["phone"] = enc(ph)
-            kb = {"inline_keyboard": [[{"text": "✅ Kanalga", "callback_data": f"ok:{aid}"}, {"text": "❌ Rad etish", "callback_data": f"no:{aid}"}],
-                                       [{"text": "📞 Raqamni o'zgartirish", "callback_data": f"ph:{aid}"}]]}
-            send_ad(ADMIN, S["ads"][aid], ph, kb)
-        return
-
     d = S["drafts"].get(key)
     if d:
         step = d["step"]
@@ -223,8 +216,9 @@ def on_message(m):
                     api("sendMessage", chat_id=uid, text="⚠️ Faqat o'zingizning raqamingizni yuboring (tugma orqali).\nОтправьте свой номер кнопкой.")
                     return
                 finish(uid, frm, norm_phone(c["phone_number"]) or c["phone_number"])
-            elif is_admin and text and norm_phone(text):
-                finish(uid, frm, norm_phone(text))
+            elif is_admin and text and norm_phone(re.sub(r"@\w+", "", text)):
+                um = re.search(r"@(\w{4,})", text)
+                finish(uid, frm, norm_phone(re.sub(r"@\w+", "", text)), um.group(1) if um else None)
             else:
                 ask(uid, "phone")
             return
@@ -275,10 +269,6 @@ def on_callback(cb):
             ad["status"] = "rejected"; ad["phone"] = ""
             api("sendMessage", chat_id=ad["uid"], text="❌ E'loningiz rad etildi. / Ваша вакансия отклонена.")
         done("❌ Rad etildi")
-    elif act == "ph":
-        S["phone_wait"] = aid
-        api("answerCallbackQuery", callback_query_id=cb["id"])
-        api("sendMessage", chat_id=ADMIN, text="📞 Yangi telefon raqamni yozing (shu xabarga javob shart emas):")
     elif act == "tp":
         pl = S["tpl"].pop(aid, None)
         done("✅ Kanalga joylandi" if pl and tpl_send(CHANNEL, pl, post_markup()) else "❌ Joylanmadi")
