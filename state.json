@@ -1,15 +1,25 @@
 {
- "offset": 978865915,
- "next_id": 1,
- "drafts": {
-  "339489226": {
-   "step": "salary",
+ "offset": 978865920,
+ "next_id": 2,
+ "drafts": {},
+ "ads": {
+  "1": {
    "data": {
     "title": "Ишчи",
-    "desc": "Огир иш, тош кутариш 8:00 19:00 гача"
-   }
+    "desc": "Огир иш, тош кутариш 8:00 19:00 гача",
+    "salary": "5000000",
+    "city": "Янгийўл шахар",
+    "loc": [
+     41.129991,
+     69.086624
+    ]
+   },
+   "uid": 339489226,
+   "username": null,
+   "name": null,
+   "phone": "gAAAAABrDyPAv3yXx4fF0FOzcdKs0Vt3tc6kLpIpHNtpEFK7pza0Y1PJ1xBqyQkwFHsRuVw0sGpcKWVkE4wvRstn9Qw2tuMb2w==",
+   "status": "pending"
   }
  },
- "ads": {},
  "tpl": {}
 }
