@@ -1,11 +1,12 @@
 {
- "offset": 978865968,
+ "offset": 978865969,
  "next_id": 6,
  "drafts": {
   "339489226": {
-   "step": "desc",
+   "step": "salary",
    "data": {
-    "title": "Ayol kishi Ishchi kereg mehmonhonaga"
+    "title": "Ayol kishi Ishchi kereg mehmonhonaga",
+    "desc": "Mehmonhonaga ishchi kerak 20:00 dan 08:00 gacha nochga"
    }
   }
  },
