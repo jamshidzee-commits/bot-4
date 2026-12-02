@@ -1,17 +1,7 @@
 {
- "offset": 978865955,
- "next_id": 4,
- "drafts": {
-  "339489226": {
-   "step": "phone",
-   "data": {
-    "title": "chaqqon qizlarni ishga taklif etamiz upakovka fasfkaga yaxshi sharoyit",
-    "desc": "yosh chaqqon qizlarni ishga taklif qilamiz upakovka fasofka \n\nyosh chegarasi 20-35 gacha",
-    "salary": "3 000 000 - 6 000 000 сум",
-    "city": "Ташкентская область, Янгиюль"
-   }
-  }
- },
+ "offset": 978865957,
+ "next_id": 5,
+ "drafts": {},
  "ads": {
   "1": {
    "data": {
@@ -48,6 +38,19 @@
     "title": "Альпинист ишчилар керак",
     "desc": "Қурилиш объектига қуйидаги ишларни бажариш учун альпинист ишчилар таклиф қилинади.\nИш тури:\nВентиляция (температор) қувурларини тортиш;\nШахта ичида қувур ва конструкцияларни монтаж қилиш;\nБаландликда монтаж ишларини бажариш.\nТалаблар:\nАльпинистлик бўйича тажрибага эга бўлиш;\nМасъулиятли ва интизомли бўлиш;",
     "salary": "15 000 000 - 20 000 000 сум",
+    "city": "Ташкентская область, Янгиюль"
+   },
+   "uid": 339489226,
+   "username": null,
+   "name": null,
+   "phone": "",
+   "status": "live"
+  },
+  "4": {
+   "data": {
+    "title": "chaqqon qizlarni ishga taklif etamiz upakovka fasfkaga yaxshi sharoyit",
+    "desc": "yosh chaqqon qizlarni ishga taklif qilamiz upakovka fasofka \n\nyosh chegarasi 20-35 gacha",
+    "salary": "3 000 000 - 6 000 000 сум",
     "city": "Ташкентская область, Янгиюль"
    },
    "uid": 339489226,
