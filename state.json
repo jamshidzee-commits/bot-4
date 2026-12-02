@@ -1,7 +1,16 @@
 {
- "offset": 978865975,
+ "offset": 978865979,
  "next_id": 7,
- "drafts": {},
+ "drafts": {
+  "339489226": {
+   "step": "city",
+   "data": {
+    "title": "Ishga olamiz og'il bollar yosh 20-35",
+    "desc": "yosh yigitlarni karobka sehiga ishga olamiz.\n  yosh 20-35 gacham\n  ish tartibi dushanbadan shanbagacham\n  8:00-18:00 gacha, tushlik bor\n  ozimiz orgatamiz!\n  YOTOQ JOY YOQ!!!",
+    "salary": "3 000 000 - 8 000 000 сум"
+   }
+  }
+ },
  "ads": {
   "1": {
    "data": {
