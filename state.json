@@ -1,16 +1,7 @@
 {
- "offset": 978865979,
- "next_id": 7,
- "drafts": {
-  "339489226": {
-   "step": "city",
-   "data": {
-    "title": "Ishga olamiz og'il bollar yosh 20-35",
-    "desc": "yosh yigitlarni karobka sehiga ishga olamiz.\n  yosh 20-35 gacham\n  ish tartibi dushanbadan shanbagacham\n  8:00-18:00 gacha, tushlik bor\n  ozimiz orgatamiz!\n  YOTOQ JOY YOQ!!!",
-    "salary": "3 000 000 - 8 000 000 сум"
-   }
-  }
- },
+ "offset": 978865984,
+ "next_id": 8,
+ "drafts": {},
  "ads": {
   "1": {
    "data": {
@@ -86,6 +77,19 @@
     "title": "Ayol kishi Ishchi kereg mehmonhonaga",
     "desc": "Mehmonhonaga ishchi kerak 20:00 dan 08:00 gacha nochga",
     "salary": "3 400 000 - 3 500 000 сум",
+    "city": "Ташкентская область, Янгиюль"
+   },
+   "uid": 339489226,
+   "username": null,
+   "name": null,
+   "phone": "",
+   "status": "live"
+  },
+  "7": {
+   "data": {
+    "title": "Ishga olamiz og'il bollar yosh 20-35",
+    "desc": "yosh yigitlarni karobka sehiga ishga olamiz.\n  yosh 20-35 gacham\n  ish tartibi dushanbadan shanbagacham\n  8:00-18:00 gacha, tushlik bor\n  ozimiz orgatamiz!\n  YOTOQ JOY YOQ!!!",
+    "salary": "3 000 000 - 8 000 000 сум",
     "city": "Ташкентская область, Янгиюль"
    },
    "uid": 339489226,
