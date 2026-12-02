@@ -1,10 +1,12 @@
 {
- "offset": 978865967,
+ "offset": 978865968,
  "next_id": 6,
  "drafts": {
   "339489226": {
-   "step": "title",
-   "data": {}
+   "step": "desc",
+   "data": {
+    "title": "Ayol kishi Ishchi kereg mehmonhonaga"
+   }
   }
  },
  "ads": {
