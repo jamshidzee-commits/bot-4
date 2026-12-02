@@ -1,17 +1,7 @@
 {
- "offset": 978866018,
- "next_id": 11,
- "drafts": {
-  "339489226": {
-   "step": "phone",
-   "data": {
-    "title": "Business va Electr Taxi| Harajat va Mashina bizdan",
-    "desc": "Taksoparkimizga faqat doimiy ish izlayotgan, halol va mas’uliyatli haydovchilarni ishga taklif qilamiz! BYD HAN BYD CHAZOR HONGQI E-QM5 GAC AION GEELY GEOMETRY Tariflar: Comfort, Comfortt, Electro, Business, Premier va Ultima. Haydovchilar yangi avtomobillarda ishlash imkoniyatiga ega bo‘ladilar. ISH SHAROITLARI: Ish faqat Yandex Pro ilovasi orqali amalga oshiriladi. Barcha avtomobillar yangi. Haydovchining Yandex Pro reytingi 4.85 dan yuqori bo‘lishi shart. Yandex Pro ilovasida ishlash tajribasi bo‘lishi majburiy. Yosh: 30 yoshdan katta. Belgilangan ish rejasiga va shartnoma shartlariga qat’i",
-    "salary": "7 000 000 - 11 000 000 сум",
-    "city": "Сергели индекс базар"
-   }
-  }
- },
+ "offset": 978866020,
+ "next_id": 12,
+ "drafts": {},
  "ads": {
   "1": {
    "data": {
@@ -140,6 +130,19 @@
     "desc": "HOTELGA ADMINISTRATOR QIZ KERAK!\n\nAmor Fati Hotel jamoasiga mas’uliyatli, xushmuomala va ozoda administrator qiz ishga taklif qilinadi.\n\nAsosiy vazifalar:\nMehmonlarni kutib olish va joylashtirish (Check-in / Check-out)\nMehmonlarga hotel xizmatlari haqida ma’lumot berish\nTelefon qo‘ng‘iroqlari va Telegram/WhatsApp orqali mijozlar bilan ishlash\nXonalarni bron qilish va bronlarni nazorat qilish\nBooking.com va boshqa bron platformalari bilan ishlash\nMehmonlarni e-mehmon tizimida o‘z vaqtida ro‘yxatdan o‘tkazish\nTo‘lovlarni qabul qilish va kunlik hisob-kitobni yuritish\nNaqd, karta, Click/Payme va b",
     "salary": "4 000 000 - 6 000 000 сум",
     "city": "Ташкент, Чиланзарский район"
+   },
+   "uid": 339489226,
+   "username": null,
+   "name": null,
+   "phone": "",
+   "status": "live"
+  },
+  "11": {
+   "data": {
+    "title": "Business va Electr Taxi| Harajat va Mashina bizdan",
+    "desc": "Taksoparkimizga faqat doimiy ish izlayotgan, halol va mas’uliyatli haydovchilarni ishga taklif qilamiz! BYD HAN BYD CHAZOR HONGQI E-QM5 GAC AION GEELY GEOMETRY Tariflar: Comfort, Comfortt, Electro, Business, Premier va Ultima. Haydovchilar yangi avtomobillarda ishlash imkoniyatiga ega bo‘ladilar. ISH SHAROITLARI: Ish faqat Yandex Pro ilovasi orqali amalga oshiriladi. Barcha avtomobillar yangi. Haydovchining Yandex Pro reytingi 4.85 dan yuqori bo‘lishi shart. Yandex Pro ilovasida ishlash tajribasi bo‘lishi majburiy. Yosh: 30 yoshdan katta. Belgilangan ish rejasiga va shartnoma shartlariga qat’i",
+    "salary": "7 000 000 - 11 000 000 сум",
+    "city": "Сергели индекс базар"
    },
    "uid": 339489226,
    "username": null,
