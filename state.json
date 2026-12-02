@@ -1,7 +1,14 @@
 {
- "offset": 978866002,
+ "offset": 978866004,
  "next_id": 10,
- "drafts": {},
+ "drafts": {
+  "339489226": {
+   "step": "desc",
+   "data": {
+    "title": "Srochni Ish bor qizlarga,Admin kerak hotelga,Toza halol joy , Админ"
+   }
+  }
+ },
  "ads": {
   "1": {
    "data": {
