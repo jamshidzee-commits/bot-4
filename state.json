@@ -1,11 +1,14 @@
 {
- "offset": 978866013,
+ "offset": 978866018,
  "next_id": 11,
  "drafts": {
   "339489226": {
-   "step": "desc",
+   "step": "phone",
    "data": {
-    "title": "Business va Electr Taxi| Harajat va Mashina bizdan"
+    "title": "Business va Electr Taxi| Harajat va Mashina bizdan",
+    "desc": "Taksoparkimizga faqat doimiy ish izlayotgan, halol va mas’uliyatli haydovchilarni ishga taklif qilamiz! BYD HAN BYD CHAZOR HONGQI E-QM5 GAC AION GEELY GEOMETRY Tariflar: Comfort, Comfortt, Electro, Business, Premier va Ultima. Haydovchilar yangi avtomobillarda ishlash imkoniyatiga ega bo‘ladilar. ISH SHAROITLARI: Ish faqat Yandex Pro ilovasi orqali amalga oshiriladi. Barcha avtomobillar yangi. Haydovchining Yandex Pro reytingi 4.85 dan yuqori bo‘lishi shart. Yandex Pro ilovasida ishlash tajribasi bo‘lishi majburiy. Yosh: 30 yoshdan katta. Belgilangan ish rejasiga va shartnoma shartlariga qat’i",
+    "salary": "7 000 000 - 11 000 000 сум",
+    "city": "Сергели индекс базар"
    }
   }
  },
