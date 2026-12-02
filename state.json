@@ -1,5 +1,5 @@
 {
- "offset": 978865938,
+ "offset": 978865939,
  "next_id": 3,
  "drafts": {},
  "ads": {
@@ -30,8 +30,8 @@
    "uid": 339489226,
    "username": null,
    "name": null,
-   "phone": "gAAAAABrD8XFJYujBuqsPkngGFQd4VPal0qOloUMy39IPe01r9iYQ75NlMSSQI-E03s1hblgPsW6RBigV7DTMBbI-izowG3J6w==",
-   "status": "pending"
+   "phone": "",
+   "status": "live"
   }
  },
  "tpl": {},
