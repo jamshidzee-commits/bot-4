@@ -1,14 +1,7 @@
 {
- "offset": 978866004,
- "next_id": 10,
- "drafts": {
-  "339489226": {
-   "step": "desc",
-   "data": {
-    "title": "Srochni Ish bor qizlarga,Admin kerak hotelga,Toza halol joy , Админ"
-   }
-  }
- },
+ "offset": 978866011,
+ "next_id": 11,
+ "drafts": {},
  "ads": {
   "1": {
    "data": {
@@ -124,6 +117,19 @@
     "desc": "В салон красоты SHARM  требуется женский мастер по волосам . Ищем мастера, владеющего направлениями женского парикмахерского искусства. В салоне комфортные условия работы, уютная атмосфера и дружный коллектив.\n\nЕсли вы талантливый мастер и ищете хорошее место для работы — приглашаем в нашу команду!\n\nСалон красоты Sharm.",
     "salary": "150 000 - 200 000 сум",
     "city": "Ташкент, Мирабадский район"
+   },
+   "uid": 339489226,
+   "username": null,
+   "name": null,
+   "phone": "",
+   "status": "live"
+  },
+  "10": {
+   "data": {
+    "title": "Srochni Ish bor qizlarga,Admin kerak hotelga,Toza halol joy , Админ",
+    "desc": "HOTELGA ADMINISTRATOR QIZ KERAK!\n\nAmor Fati Hotel jamoasiga mas’uliyatli, xushmuomala va ozoda administrator qiz ishga taklif qilinadi.\n\nAsosiy vazifalar:\nMehmonlarni kutib olish va joylashtirish (Check-in / Check-out)\nMehmonlarga hotel xizmatlari haqida ma’lumot berish\nTelefon qo‘ng‘iroqlari va Telegram/WhatsApp orqali mijozlar bilan ishlash\nXonalarni bron qilish va bronlarni nazorat qilish\nBooking.com va boshqa bron platformalari bilan ishlash\nMehmonlarni e-mehmon tizimida o‘z vaqtida ro‘yxatdan o‘tkazish\nTo‘lovlarni qabul qilish va kunlik hisob-kitobni yuritish\nNaqd, karta, Click/Payme va b",
+    "salary": "4 000 000 - 6 000 000 сум",
+    "city": "Ташкент, Чиланзарский район"
    },
    "uid": 339489226,
    "username": null,
