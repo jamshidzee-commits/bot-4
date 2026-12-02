@@ -199,7 +199,21 @@ def on_message(m):
                "Eng yangi vakansiyalar bir joyda! Ish qidiryapsizmi yoki ishchi kerakmi?\n"
                "Актуальные вакансии в одном месте. Ищете работу или сотрудников?\n\n"
                f"👉 {LINK}")
-        api("sendMessage", chat_id=uid, text=inv, parse_mode="HTML", reply_markup={"inline_keyboard": [[{"text": "📢 Kanalga o'tish", "url": LINK}]]})
+        kb = {"inline_keyboard": [[{"text": "📢 Kanalga o'tish", "url": LINK}]]}
+        pic = S.get("invite_photo")
+        if not pic:
+            try:
+                with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "invite.jpg"), "rb") as fh:
+                    r = requests.post(TG + "sendPhoto", data={"chat_id": uid, "caption": inv, "parse_mode": "HTML", "reply_markup": json.dumps(kb)},
+                                      files={"photo": fh}, timeout=60).json()
+                if r.get("ok"):
+                    S["invite_photo"] = r["result"]["photo"][-1]["file_id"]; save()
+                    return
+            except Exception as ex:
+                print("invite xato", ex)
+        elif api("sendPhoto", chat_id=uid, photo=pic, caption=inv, parse_mode="HTML", reply_markup=kb):
+            return
+        api("sendMessage", chat_id=uid, text=inv, parse_mode="HTML", reply_markup=kb)
         return
     if text.startswith("❌ Bekor"):
         S["drafts"].pop(key, None)
