@@ -181,6 +181,36 @@ def tpl_send(chat, pl, markup):
 
 
 # ------------------------------------------------------------ xabarlar
+PIN_TEXT = (
+    "👇 <b>E'lon berish uchun shu yerni bosing / Подать объявление — нажмите кнопку</b>\n\n"
+    "💼 <b>ISH O'RINLARI</b> — vakansiyalar kanali\n"
+    "📝 Pastdagi «E'lon berish» tugmasini bosing va botda formani to'ldiring.\n"
+    '➡️ <a href="{link}">Ish o\'rinlari kanali — obuna bo\'ling / Подписаться</a>\n\n'
+    "📝 Нажмите кнопку «Подать объявление» ниже и заполните форму в боте."
+)
+
+
+def send_pin(chat):
+    cap = PIN_TEXT.format(link=e(LINK))
+    kb = {"inline_keyboard": [[{"text": "➕ E'lon berish / Подать объявление", "url": f"https://t.me/{ME['username']}"}]]}
+    pic = S.get("pin_photo")
+    if pic:
+        r = api("sendPhoto", chat_id=chat, photo=pic, caption=cap, parse_mode="HTML", reply_markup=kb)
+        if r:
+            return r
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "invite.jpg"), "rb") as fh:
+            r = requests.post(TG + "sendPhoto", data={"chat_id": chat, "caption": cap, "parse_mode": "HTML", "reply_markup": json.dumps(kb)},
+                              files={"photo": fh}, timeout=60).json()
+        if r.get("ok"):
+            S["pin_photo"] = r["result"]["photo"][-1]["file_id"]; save()
+            return r["result"]
+        print("pin xato", r.get("description"))
+    except Exception as ex:
+        print("pin xato", ex)
+    return api("sendMessage", chat_id=chat, text=cap, parse_mode="HTML", reply_markup=kb)
+
+
 def on_message(m):
     chat = m.get("chat", {})
     if chat.get("type") != "private" or not m.get("from") or m["from"].get("is_bot"):
@@ -194,26 +224,10 @@ def on_message(m):
         S["drafts"].pop(key, None)
         api("sendMessage", chat_id=uid, text="👋 Salom! Bu <b>Ish o'rinlari</b> kanalining boti.\nЭто бот канала вакансий.\n\nIsh e'lonini joylash uchun pastdagi tugmani bosing 👇", parse_mode="HTML", reply_markup=MENU)
         return
-    if text.startswith("/invite") or text.startswith("/link"):
-        inv = ("📢 <b>Ish o'rinlari | Работа</b>\n\n"
-               "Eng yangi vakansiyalar bir joyda! Ish qidiryapsizmi yoki ishchi kerakmi?\n"
-               "Актуальные вакансии в одном месте. Ищете работу или сотрудников?\n\n"
-               f"👉 {LINK}")
-        kb = {"inline_keyboard": [[{"text": "📢 Kanalga o'tish", "url": LINK}]]}
-        pic = S.get("invite_photo")
-        if not pic:
-            try:
-                with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "invite.jpg"), "rb") as fh:
-                    r = requests.post(TG + "sendPhoto", data={"chat_id": uid, "caption": inv, "parse_mode": "HTML", "reply_markup": json.dumps(kb)},
-                                      files={"photo": fh}, timeout=60).json()
-                if r.get("ok"):
-                    S["invite_photo"] = r["result"]["photo"][-1]["file_id"]; save()
-                    return
-            except Exception as ex:
-                print("invite xato", ex)
-        elif api("sendPhoto", chat_id=uid, photo=pic, caption=inv, parse_mode="HTML", reply_markup=kb):
-            return
-        api("sendMessage", chat_id=uid, text=inv, parse_mode="HTML", reply_markup=kb)
+    if text.startswith("/invite") or text.startswith("/link") or (text.startswith("/pin") and is_admin):
+        to_channel = text.startswith("/pin")
+        if send_pin(CHANNEL if to_channel else uid) and to_channel:
+            api("sendMessage", chat_id=uid, text="✅ Kanalga joylandi. Endi uni o'zingiz qadab (pin) qo'ying.\nОпубликовано в канале. Закрепите пост вручную.")
         return
     if text.startswith("❌ Bekor"):
         S["drafts"].pop(key, None)
