@@ -1,7 +1,15 @@
 {
- "offset": 978865948,
+ "offset": 978865951,
  "next_id": 4,
- "drafts": {},
+ "drafts": {
+  "339489226": {
+   "step": "salary",
+   "data": {
+    "title": "chaqqon qizlarni ishga taklif etamiz upakovka fasfkaga yaxshi sharoyit",
+    "desc": "yosh chaqqon qizlarni ishga taklif qilamiz upakovka fasofka \n\nyosh chegarasi 20-35 gacha"
+   }
+  }
+ },
  "ads": {
   "1": {
    "data": {
