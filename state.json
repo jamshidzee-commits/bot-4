@@ -1,7 +1,17 @@
 {
- "offset": 978866047,
+ "offset": 978866053,
  "next_id": 15,
- "drafts": {},
+ "drafts": {
+  "339489226": {
+   "step": "photo",
+   "data": {
+    "title": "Yumshoq mebel ustasi kerak",
+    "desc": "Mebel ishlab chiqarish sexiga yumshoq mebel tayyorlash ustasi kerak.\nIsh haqi: ishbay, oyiga 1 000 AQSh dollaridan boshlab.\nIsh vaqti: 09:00 dan 18:00 gacha.\nIsh tartibi: haftasiga 6 kun, yakshanba — dam olish kuni.\nTalablar:\n• Yumshoq mebel tayyorlash bo‘yicha ish tajribasi.\n• Mas’uliyatlilik va ozodalik.\n• Ishni sifatli va puxta bajarish.\nAgar o‘z ishining ustasi bo‘lsangiz va yaxshi daromad topishni istasangiz, jamoamizga taklif qilamiz!",
+    "salary": "12 000 000 - 25 000 000 сум",
+    "city": "Ташкент, Юнусабадский район"
+   }
+  }
+ },
  "ads": {
   "1": {
    "data": {
