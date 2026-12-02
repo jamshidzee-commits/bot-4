@@ -1,7 +1,17 @@
 {
- "offset": 978866055,
+ "offset": 978866060,
  "next_id": 15,
- "drafts": {},
+ "drafts": {
+  "339489226": {
+   "step": "loc",
+   "data": {
+    "title": "Taxi uchun Electr mashinalar | Harajat bizdan - ish sizdan",
+    "desc": "BYD HAN BYD CHAZOR HONGQI E-QM5 GAC AION GEELY GEOMETRY Tariflar: Comfortt,+ Electro, Business, Premier va Ultima. ISH SHAROITLARI: Barcha avtomobil xarajatlari kompaniya hisobidan. \n SHARTLAR: 12 soat ish vaqti. 350 ming plan. Undan keyingi ishlangan pul 70/30% ishlanadi.  70 % sizga 30% taksoparkga taqsimlanadi.",
+    "salary": "8 000 000 - 12 000 000 сум",
+    "city": "SERGELI, INDEX BOZORI"
+   }
+  }
+ },
  "ads": {
   "1": {
    "data": {
