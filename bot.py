@@ -194,6 +194,13 @@ def on_message(m):
         S["drafts"].pop(key, None)
         api("sendMessage", chat_id=uid, text="👋 Salom! Bu <b>Ish o'rinlari</b> kanalining boti.\nЭто бот канала вакансий.\n\nIsh e'lonini joylash uchun pastdagi tugmani bosing 👇", parse_mode="HTML", reply_markup=MENU)
         return
+    if text.startswith("/invite") or text.startswith("/link"):
+        inv = ("📢 <b>Ish o'rinlari | Работа</b>\n\n"
+               "Eng yangi vakansiyalar bir joyda! Ish qidiryapsizmi yoki ishchi kerakmi?\n"
+               "Актуальные вакансии в одном месте. Ищете работу или сотрудников?\n\n"
+               f"👉 {LINK}")
+        api("sendMessage", chat_id=uid, text=inv, parse_mode="HTML", reply_markup={"inline_keyboard": [[{"text": "📢 Kanalga o'tish", "url": LINK}]]})
+        return
     if text.startswith("❌ Bekor"):
         S["drafts"].pop(key, None)
         api("sendMessage", chat_id=uid, text="Bekor qilindi / Отменено.", reply_markup=MENU)
