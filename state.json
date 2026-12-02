@@ -1,17 +1,7 @@
 {
- "offset": 978865973,
- "next_id": 6,
- "drafts": {
-  "339489226": {
-   "step": "phone",
-   "data": {
-    "title": "Ayol kishi Ishchi kereg mehmonhonaga",
-    "desc": "Mehmonhonaga ishchi kerak 20:00 dan 08:00 gacha nochga",
-    "salary": "3 400 000 - 3 500 000 сум",
-    "city": "Ташкентская область, Янгиюль"
-   }
-  }
- },
+ "offset": 978865975,
+ "next_id": 7,
+ "drafts": {},
  "ads": {
   "1": {
    "data": {
@@ -75,6 +65,19 @@
     "desc": "В консервный цех , требуются сотрудники.Парни и девушки .Возраст не ограничен. Опыт работы не нужен. Сергили.",
     "salary": "3 000 000 - 6 000 000 сум",
     "city": "Ташкент, Сергелийский район"
+   },
+   "uid": 339489226,
+   "username": null,
+   "name": null,
+   "phone": "",
+   "status": "live"
+  },
+  "6": {
+   "data": {
+    "title": "Ayol kishi Ishchi kereg mehmonhonaga",
+    "desc": "Mehmonhonaga ishchi kerak 20:00 dan 08:00 gacha nochga",
+    "salary": "3 400 000 - 3 500 000 сум",
+    "city": "Ташкентская область, Янгиюль"
    },
    "uid": 339489226,
    "username": null,
