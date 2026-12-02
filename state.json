@@ -1,17 +1,7 @@
 {
- "offset": 978866027,
- "next_id": 12,
- "drafts": {
-  "339489226": {
-   "step": "phone",
-   "data": {
-    "title": "Magazinga ishchi kere parfumeriya",
-    "desc": "Parfumeriya dokonga ishchi qiz kere oldin ishlagan bolishi kere kasmetikani zor tushinadigan bolish kere oylig oz vohtida beriladi yoshi 18 dan 30 yoshgacha bolish kere har doim 1 haftada 1 kun dam ish vohti 9:30 dan 7 gacha",
-    "salary": "4 500 000 - 6 000 000 сум",
-    "city": "Ташкент, Мирзо-Улугбекский район"
-   }
-  }
- },
+ "offset": 978866029,
+ "next_id": 13,
+ "drafts": {},
  "ads": {
   "1": {
    "data": {
@@ -153,6 +143,19 @@
     "desc": "Taksoparkimizga faqat doimiy ish izlayotgan, halol va mas’uliyatli haydovchilarni ishga taklif qilamiz! BYD HAN BYD CHAZOR HONGQI E-QM5 GAC AION GEELY GEOMETRY Tariflar: Comfort, Comfortt, Electro, Business, Premier va Ultima. Haydovchilar yangi avtomobillarda ishlash imkoniyatiga ega bo‘ladilar. ISH SHAROITLARI: Ish faqat Yandex Pro ilovasi orqali amalga oshiriladi. Barcha avtomobillar yangi. Haydovchining Yandex Pro reytingi 4.85 dan yuqori bo‘lishi shart. Yandex Pro ilovasida ishlash tajribasi bo‘lishi majburiy. Yosh: 30 yoshdan katta. Belgilangan ish rejasiga va shartnoma shartlariga qat’i",
     "salary": "7 000 000 - 11 000 000 сум",
     "city": "Сергели индекс базар"
+   },
+   "uid": 339489226,
+   "username": null,
+   "name": null,
+   "phone": "",
+   "status": "live"
+  },
+  "12": {
+   "data": {
+    "title": "Magazinga ishchi kere parfumeriya",
+    "desc": "Parfumeriya dokonga ishchi qiz kere oldin ishlagan bolishi kere kasmetikani zor tushinadigan bolish kere oylig oz vohtida beriladi yoshi 18 dan 30 yoshgacha bolish kere har doim 1 haftada 1 kun dam ish vohti 9:30 dan 7 gacha",
+    "salary": "4 500 000 - 6 000 000 сум",
+    "city": "Ташкент, Мирзо-Улугбекский район"
    },
    "uid": 339489226,
    "username": null,
