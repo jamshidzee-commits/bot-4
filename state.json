@@ -1,7 +1,17 @@
 {
- "offset": 978866020,
+ "offset": 978866027,
  "next_id": 12,
- "drafts": {},
+ "drafts": {
+  "339489226": {
+   "step": "phone",
+   "data": {
+    "title": "Magazinga ishchi kere parfumeriya",
+    "desc": "Parfumeriya dokonga ishchi qiz kere oldin ishlagan bolishi kere kasmetikani zor tushinadigan bolish kere oylig oz vohtida beriladi yoshi 18 dan 30 yoshgacha bolish kere har doim 1 haftada 1 kun dam ish vohti 9:30 dan 7 gacha",
+    "salary": "4 500 000 - 6 000 000 сум",
+    "city": "Ташкент, Мирзо-Улугбекский район"
+   }
+  }
+ },
  "ads": {
   "1": {
    "data": {
