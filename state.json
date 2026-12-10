@@ -1,7 +1,12 @@
 {
- "offset": 978866065,
+ "offset": 978866067,
  "next_id": 16,
- "drafts": {},
+ "drafts": {
+  "7376586638": {
+   "step": "title",
+   "data": {}
+  }
+ },
  "ads": {
   "1": {
    "data": {
